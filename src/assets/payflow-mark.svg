@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="payflow-brand" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6257F5" />
+      <stop offset="65%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="12" fill="url(#payflow-brand)" />
+  <path
+    d="M13 11.5h8.25a5.75 5.75 0 0 1 0 11.5H17v5.5h-4v-17Zm4 3.5v4.5h4.25a2.25 2.25 0 0 0 0-4.5H17Z"
+    fill="#FFFFFF"
+  />
+</svg>

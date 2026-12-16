@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-primary: #6257f5;
+  --color-secondary: #8b5cf6;
+  --color-accent: #22d3ee;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-background: #f7f7ff;
+  --color-surface: #ffffff;
+  --color-text-primary: #17213d;
+  --color-text-secondary: #566176;
+  --color-border: #e8e8f4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(98, 87, 245, 0.08) 0%, transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.09) 0%, transparent 32%),
+      radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.06) 0%, transparent 40%);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.payflow-card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: 0 12px 34px -18px rgba(23, 33, 61, 0.14);
+}
+
+.payflow-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.payflow-gradient-btn {
+  background: linear-gradient(135deg, #6257f5 0%, #8b5cf6 100%);
+  box-shadow: 0 12px 26px -10px rgba(98, 87, 245, 0.6);
+}
+
+.payflow-gradient-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #564ae8 0%, #7c4df2 100%);
+  box-shadow: 0 16px 30px -10px rgba(98, 87, 245, 0.68);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
