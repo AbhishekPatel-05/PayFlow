@@ -1,158 +1,211 @@
 # PayFlow — Payment Gateway Dashboard
 
-A responsive fintech payment gateway demonstration built with **React**, **TypeScript**, and **Vite** for the DScribe React.js Developer Internship assignment.
+A responsive fintech payment gateway demonstration built with **React, TypeScript, and Vite** as part of the **DScribe React.js Developer Internship** assignment.
 
-> **Demonstration Only**: PayFlow is a frontend simulation project. It does **not** connect to any real payment processor or process real financial transactions.
+<p align="center">
+  <a href="https://pay-flow-bice.vercel.app/">
+    <strong>🚀 View Live Demo</strong>
+  </a>
+</p>
 
----
-
-## 1. Project Overview
-
-PayFlow simulates an end-to-end card checkout workflow entirely on the client side. Users can enter card details with real-time validation and live masked card preview, submit simulated payments with realistic randomized approval/decline/delay outcomes, recover from network-like timeouts (`AbortController` at 6 seconds) via a 3-attempt retry mechanism, inspect currency-separated analytics, and review sanitized transaction receipts persisted in browser `localStorage`.
-
----
-
-## 2. Features
-
-- **Card Validation & Detection**: Real-time and on-blur validation powered by React Hook Form + Zod (`@hookform/resolvers`), including Luhn checksum verification, current-month expiry checking, and cardholder name checks.
-- **Visa, Mastercard & Amex Support**: Automatic IIN pattern detection (`4` for Visa, `51–55` & `2221–2720` for Mastercard, `34`/`37` for American Express), 4-digit spacing, and network-specific CVV rules (3 digits for Visa/Mastercard, 4 digits for Amex).
-- **Live Card Preview**: Interactive, animated card preview showing cardholder name, masked digits (only the last 4 digits reveal once entered), expiry date, EMV chip illustration, and network badge—never exposing CVV on the preview.
-- **INR and USD Support**: Currency selector switching between Indian Rupee (`INR`, `en-IN`) and US Dollar (`USD`, `en-US`) with live `Payment Summary` calculation and separate dashboard totals.
-- **Mock Payment Lifecycle**: Asynchronous gateway simulator (`60%` success at ~2s, `25%` decline at ~2s, `15%` delayed 8s response) transitioning cleanly across `IDLE`, `PROCESSING`, `SUCCESS`, `FAILED`, and `TIMEOUT`.
-- **Success, Failure & Timeout States**: Distinct accessible result views, readable decline explanations, and a 6-second client `AbortController` timeout guard that ignores stale late responses.
-- **Retry Mechanism**: Up to 3 attempts per transaction, reusing the original `TXN-XXXXXXXX` ID across failures/timeouts and disabling retry after the third unsuccessful attempt.
-- **Transaction History**: Newest-first ledger table and mobile cards featuring status filters (`All`, `Success`, `Failed`, `Timeout`) with live counts, copyable Transaction IDs, receipt details modal, and confirmation-gated Clear History.
-- **LocalStorage Persistence**: Versioned storage (`payflow_transactions_v1`) with strict record sanitization, deduplication, and corruption/exception recovery.
-- **Responsive Interface**: Tailored for `375px` mobile, `768px` tablet, `1024px` laptop, and `1280px` desktop with zero horizontal overflow, accessible labels (`aria-describedby`), WCAG AA text contrast, and `prefers-reduced-motion` support.
-- **Input Validation & Security Protections**: Automatic clearing of raw card numbers and CVV on payment success, reset, and form unmount; React `ErrorBoundary` fallback; and Vercel HTTP security headers (`vercel.json`).
+> **Demonstration Only:** PayFlow is a frontend payment simulation. It does not connect to a real payment processor or process actual financial transactions. Do not enter real card details.
 
 ---
 
-## 3. Tech Stack
+## Overview
 
-- **Framework & Build**: React 19, TypeScript 7, Vite 8
-- **Styling & UI Primitives**: Tailwind CSS v4, Radix UI (`Dialog`, `Label`, `Select`, `Slot`, `Tooltip`), `class-variance-authority`, `clsx`, `tailwind-merge`
-- **Forms & Validation**: React Hook Form 7, Zod 4, `@hookform/resolvers`
-- **State Management**: Zustand 5
-- **Animation, Icons & Notifications**: Framer Motion 15, Lucide React, Sonner, `date-fns`
-- **Testing**: Vitest 5
+PayFlow simulates an end-to-end card checkout experience entirely on the client side. It provides real-time card validation, a live card preview, simulated payment outcomes, retry handling, and persistent transaction history.
+
+The application also demonstrates practical frontend engineering concepts, including form validation, state management, asynchronous operations, timeout handling, data sanitization, responsive UI design, and automated testing.
+
+## Features
+
+### 💳 Card Validation & Detection
+- Real-time and on-blur validation using React Hook Form and Zod.
+- Luhn checksum verification and expiry-date validation.
+- Automatic detection of Visa, Mastercard, and American Express.
+- Automatic card-number formatting with four-digit spacing.
+- Network-specific CVV validation: 3 digits for Visa/Mastercard and 4 digits for Amex.
+
+### 💳 Live Card Preview
+- Interactive card preview with masked card details.
+- Displays cardholder name, expiry date, and detected card network.
+- Reveals only the last four digits of the card number.
+- CVV is never displayed in the preview.
+
+### 💱 Currency Support
+- Supports Indian Rupee (INR) and US Dollar (USD).
+- Currency-aware amount formatting using `Intl.NumberFormat`.
+- Live payment summary and currency-separated dashboard statistics.
+
+### ⚡ Mock Payment Lifecycle
+- Simulated payment outcomes:
+  - **60%** — Successful payment (~2 seconds).
+  - **25%** — Payment declined (~2 seconds).
+  - **15%** — Delayed response (8 seconds).
+- Handles Idle, Processing, Success, Failed, and Timeout states.
+- Uses `AbortController` with a 6-second timeout guard.
+- Prevents duplicate submissions and ignores stale responses.
+
+### 🔄 Retry Mechanism
+- Supports up to 3 attempts per transaction.
+- Reuses the same transaction ID across retries.
+- Prevents duplicate transaction-history entries.
+- Disables retry after the maximum number of attempts.
+
+### 📊 Transaction History
+- Displays transactions in newest-first order.
+- Includes Success, Failed, and Timeout status filters with live counts.
+- Provides copyable transaction IDs and detailed receipt views.
+- Includes confirmation before clearing transaction history.
+- Responsive table and mobile-friendly card layouts.
+
+### 💾 LocalStorage Persistence
+- Versioned browser storage using `payflow_transactions_v1`.
+- Sanitizes transaction records before persistence.
+- Handles duplicate records and corrupted storage gracefully.
+- Stores only masked card information, never full card numbers or CVV.
+
+### 📱 Responsive & Accessible UI
+- Responsive layouts for mobile, tablet, and desktop.
+- Tested design targets: 375px, 768px, 1024px, and 1280px.
+- Accessible form labels and validation descriptions.
+- Keyboard-friendly interactions and reduced-motion support.
+- React Error Boundary for graceful UI error handling.
 
 ---
 
-## 4. Screenshots
+## Tech Stack
 
-> Screenshot placeholders are listed below; image files have not been captured/added to the repository yet.
-
-| View | Placeholder |
-| --- | --- |
-| **Dashboard Overview (Desktop)** | `<!-- Add screenshot: docs/screenshots/dashboard-desktop.png -->` |
-| **Payment Form & Live Card Preview** | `<!-- Add screenshot: docs/screenshots/payment-form.png -->` |
-| **Successful Payment State** | `<!-- Add screenshot: docs/screenshots/payment-success.png -->` |
-| **Transaction History & Receipt Details** | `<!-- Add screenshot: docs/screenshots/transaction-history.png -->` |
-| **Mobile Responsive Layout (375px)** | `<!-- Add screenshot: docs/screenshots/mobile-375px.png -->` |
+| Category | Technologies |
+|---|---|
+| Framework | React 19, TypeScript 7 |
+| Build Tool | Vite 8 |
+| Styling | Tailwind CSS v4 |
+| UI Components | Radix UI |
+| Form Management | React Hook Form |
+| Validation | Zod 4, `@hookform/resolvers` |
+| State Management | Zustand 5 |
+| Animations | Framer Motion 15 |
+| Icons | Lucide React |
+| Notifications | Sonner |
+| Date Utilities | date-fns |
+| Testing | Vitest 5 |
 
 ---
 
-## 5. Installation Instructions
+## Getting Started
 
 ### Prerequisites
+- Node.js 20 or later
+- npm or pnpm
 
-- Node.js 20+ (verified on Node v24.4.1)
-- `pnpm` (recommended, matches committed `pnpm-lock.yaml`) or `npm`
-
-### Local Development
+### Installation
 
 ```bash
 # Clone the repository
 git clone <your-repository-url>
+
+# Navigate to the project directory
 cd <repository-folder>
 
-# Install dependencies (or use: pnpm install)
+# Install dependencies
 npm install
 
 # Start the development server
 npm run dev
 ```
 
+The application will be available at the local URL displayed by Vite, usually `http://localhost:5173`.
+
 ---
 
-## 6. Testing Instructions
+## Running Tests
+
+The project includes automated tests covering validation, payment lifecycle, transaction persistence, security, and regression scenarios.
 
 ```bash
-# Run the complete Vitest suite
+# Run the complete test suite
 npm test
 
-# Run strict TypeScript typechecking
+# Run TypeScript typechecking
 npm run typecheck
 
 # Create a production build
 npm run build
 
-# Preview the production bundle locally
+# Preview the production build locally
 npm run preview
 ```
 
 ---
 
-## 7. Production Deployment
+## Deployment
 
-PayFlow is configured for static single-page deployment on **Vercel** via [vercel.json](./vercel.json):
+PayFlow is deployed on **Vercel**.
 
-- **Framework Preset**: Vite
-- **Build Command**: `npm run build` (`tsc --noEmit && vite build`)
-- **Output Directory**: `dist`
-- **Environment Variables**: None required
-- **SPA Routing & Headers**: `vercel.json` includes client-side fallback rewrites (`/(.*) -> /index.html`) and HTTP security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and `Content-Security-Policy`).
+**Live Application:** https://pay-flow-bice.vercel.app/
+
+The project includes a `vercel.json` configuration for single-page application routing and HTTP security headers.
+
+| Configuration | Value |
+|---|---|
+| Platform | Vercel |
+| Framework Preset | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Environment Variables | None required |
 
 ---
 
-## 8. Architecture
+## Project Structure
 
 ```text
 src/
-├── assets/                   # Vector brand emblem (payflow-mark.svg)
+├── assets/                  # Brand assets
 ├── components/
-│   ├── layout/               # AppLayout, Navbar, Sidebar, ErrorBoundary
-│   ├── payment/              # PaymentForm, CardPreview, PaymentSummary, PaymentResultView, RetryButton, modular input fields
-│   ├── transactions/         # TransactionHistory, TransactionTable, TransactionDetails, TransactionStatusBadge
-│   └── ui/                   # Reusable Radix UI + Tailwind primitives (Button, Card, Input, Label, Select, Dialog, Badge, Tooltip)
+│   ├── layout/              # App layout, navigation, error boundary
+│   ├── payment/             # Payment form, card preview, result views
+│   ├── transactions/        # Transaction history and receipt details
+│   └── ui/                  # Reusable UI components
 ├── hooks/
-│   ├── usePaymentLifecycle.ts # Coordinates AbortController, 6s timeout, double-submit lock, and stale-response guards
-│   └── useSectionNavigation.ts# Smooth section scrolling and focus handling
+│   ├── usePaymentLifecycle.ts
+│   └── useSectionNavigation.ts
 ├── pages/
-│   └── Dashboard.tsx         # Main workspace combining live statistics, checkout, and transaction history
+│   └── Dashboard.tsx
 ├── services/
-│   ├── mockGateway.ts        # Simulated async payment gateway with AbortSignal cancellation
-│   └── transactionStorage.ts # Versioned localStorage persistence (payflow_transactions_v1) and sanitization
+│   ├── mockGateway.ts
+│   └── transactionStorage.ts
 ├── store/
-│   └── usePayFlowStore.ts    # Zustand store for navigation, lifecycle state, retry attempts, and history sync
+│   └── usePayFlowStore.ts
 ├── types/
-│   └── payment.ts            # Strict TypeScript domain models and interfaces
+│   └── payment.ts
 ├── utils/
-│   ├── cardDetection.ts      # Visa, Mastercard, and Amex IIN detection & network rules
-│   ├── cardFormatting.ts     # 4-digit spacing, masked preview grouping, MM/YY formatting
-│   ├── cardValidation.ts     # Luhn check, cardholder name, CVV, and monetary validators
-│   ├── currencyFormatting.ts # INR (en-IN) and USD (en-US) formatting
-│   ├── expiryValidation.ts   # Expiry parsing and current-date expiration comparison
-│   ├── paymentSchema.ts      # Centralized cross-field Zod schema
-│   ├── transactionId.ts      # Readable non-sensitive TXN-XXXXXXXX generator
-│   └── transactionStats.ts   # Currency-separated dashboard statistic calculations
-└── __tests__/                # Vitest unit, lifecycle, persistence, security, QA regression, and end-to-end tests
+│   ├── cardDetection.ts
+│   ├── cardFormatting.ts
+│   ├── cardValidation.ts
+│   ├── currencyFormatting.ts
+│   ├── expiryValidation.ts
+│   ├── paymentSchema.ts
+│   ├── transactionId.ts
+│   └── transactionStats.ts
+└── __tests__/               # Automated test suites
 ```
 
 ---
 
-## 9. Security Notice
+## Security & Limitations
 
-- **Mock gateway only**: All authorizations, declines, and timeouts are simulated locally inside `src/services/mockGateway.ts`.
-- **No real transactions**: No real money is moved and no live payment network or SDK is connected.
-- **Never enter real payment credentials**: Use synthetic test numbers only; do not enter real personal or bank card details.
-- **Transaction history is stored locally**: Sanitized receipts (excluding full card numbers, CVV, and authorization codes) are stored in browser `localStorage` under `payflow_transactions_v1`.
-- **LocalStorage is user-controlled and not tamper-proof**: Browser storage can be inspected or modified locally via DevTools and is strictly demonstration state, not authoritative financial data.
-- **No backend authentication or authorization exists**: There is no server, database, or user account layer. This project does not claim PCI-DSS compliance or production banking certification.
+- **Simulation only:** All payment approvals, declines, and timeouts are generated by a local mock gateway.
+- **No real payment processing:** No payment SDK, live payment network, or financial transaction is involved.
+- **Synthetic card details only:** Never enter actual personal or bank card information.
+- **Sensitive data protection:** Full card numbers, CVV, and authorization codes are not persisted in localStorage.
+- **Local browser storage:** Transaction history is stored locally and can be inspected or modified through browser developer tools.
+- **No backend authentication:** The application has no server-side authentication, authorization, or database.
+- **No PCI DSS claim:** This is an educational demonstration, not a production-ready payment system.
 
 ---
 
-## 10. License
+## License
 
-No license is currently bundled in this repository. The repository owner must select and add an explicit `LICENSE` file (for example, MIT or Apache-2.0) before granting third-party reuse rights.
+No license is currently included. Third-party reuse rights have not been granted through an explicit open-source license.
